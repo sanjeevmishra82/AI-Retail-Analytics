@@ -6,18 +6,24 @@ load_dotenv()
 
 
 def get_config(key, default=None):
-    # First check environment variables
-    value = os.getenv(key)
 
-    if value is not None:
-        return value
-
-    # Then check Streamlit Cloud Secrets
+    # First check Streamlit Cloud Secrets
     try:
         import streamlit as st
-        return st.secrets.get(key, default)
+        value = st.secrets.get(key)
+
+        if value:
+            return value
     except Exception:
-        return default
+        pass
+
+    # Then check environment variables
+    value = os.getenv(key)
+
+    if value:
+        return value
+
+    return default
 
 
 def create_db_engine(user_variable, password_variable):
