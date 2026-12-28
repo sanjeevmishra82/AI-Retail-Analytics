@@ -404,8 +404,8 @@ if "ai_query_results" not in st.session_state:
 if "ai_query_error" not in st.session_state:
     st.session_state.ai_query_error = None
 
-if "ai_question" not in st.session_state:
-    st.session_state.ai_question = ""
+if "ai_question_input" not in st.session_state:
+    st.session_state.ai_question_input = ""
 
 
 # ==================================================
@@ -479,11 +479,11 @@ with st.container(border=True):
         with col1:
 
             question = st.text_input(
-                "Your question",
-                value=st.session_state.ai_question,
-                placeholder="Example: Show total profit by category",
-                label_visibility="collapsed"
-            )
+            "Your question",
+            placeholder="Example: Show total profit by category",
+            label_visibility="collapsed",
+            key="ai_question_input"
+    )
 
         with col2:
 
@@ -495,7 +495,7 @@ with st.container(border=True):
 
     if submitted:
 
-        st.session_state.ai_question = question
+        question = st.session_state.ai_question_input.strip()
 
         st.session_state.ai_sql_query = None
         st.session_state.ai_query_results = None
