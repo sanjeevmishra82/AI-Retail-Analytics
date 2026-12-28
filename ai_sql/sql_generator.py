@@ -109,6 +109,27 @@ def check_query_intent(question, sql_query):
             if parsed.args.get("group"):
                 return False, "Overall revenue should not use GROUP BY."
 
+                    # Highest total sales by product
+        elif (
+            "product" in question
+            and "highest" in question
+            and "sales" in question
+        ):
+
+            if not has_aggregate(parsed, "SUM", "total_sales"):
+                return False, "Use SUM(total_sales)."
+
+            if not grouped_by(parsed, "product_name"):
+                return False, "Group by product_name."
+
+            if not ordered_descending(parsed):
+                return False, "Use descending order."
+
+            limit = parsed.args.get("limit")
+
+            if not limit or str(limit.expression.this) != "1":
+                return False, "Use LIMIT 1."
+
         # Top products by total sales
         elif (
             "product" in question
@@ -287,6 +308,8 @@ def check_query_intent(question, sql_query):
 
     except Exception as e:
         return False, f"Intent validation error: {e}"
+
+
 
 
 def get_fallback_sql(question):
@@ -470,6 +493,22 @@ def get_fallback_sql(question):
         return """
         SELECT SUM(profit) AS total_profit
         FROM retail_sales
+        LIMIT 1;
+        """
+
+        # Highest total sales by product
+    if (
+        "product" in question
+        and "highest" in question
+        and "sales" in question
+    ):
+        return """
+        SELECT
+            product_name,
+            SUM(total_sales) AS total_sales
+        FROM retail_sales
+        GROUP BY product_name
+        ORDER BY total_sales DESC
         LIMIT 1;
         """
 
