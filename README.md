@@ -6,7 +6,7 @@ generation (Qwen 2.5 3B via Ollama with deterministic fallback rules),
 and interactive Streamlit visualization.
 
 Live Deployment:
-https://ai-retail-analytics-baa4ujz5wawdikmgpfmvi6.streamlit.app
+https://intelligent-retail-analytics.streamlit.app/
 
 Database Backend: Neon-hosted PostgreSQL (read-only AI execution
 path)
@@ -395,7 +395,7 @@ The application will open in the browser.
 
 The deployed application is available at:
 
-https://ai-retail-analytics-baa4ujz5wawdikmgpfmvi6.streamlit.app
+https://intelligent-retail-analytics.streamlit.app/
 
 11. Testing and Verification
 
