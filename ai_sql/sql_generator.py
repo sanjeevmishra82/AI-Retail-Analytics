@@ -64,6 +64,19 @@ def check_query_intent(question, sql_query):
             if parsed.args.get("group"):
                 return False, "Overall totals should not use GROUP BY."
 
+                # Total quantity sold
+        elif (
+            "total quantity" in question
+            or "quantity of products sold" in question
+            or "total products sold" in question
+        ):
+
+            if not has_aggregate(parsed, "SUM", "quantity"):
+                return False, "Use SUM(quantity)."
+
+            if parsed.args.get("group"):
+                return False, "Overall quantity should not use GROUP BY."
+
         # Overall revenue
         elif "total revenue" in question:
 
@@ -273,6 +286,18 @@ def get_fallback_sql(question):
         SELECT order_id, product_name, profit
         FROM retail_sales
         ORDER BY profit DESC
+        LIMIT 1;
+        """
+
+        # Total quantity sold
+    if (
+        "total quantity" in question
+        or "quantity of products sold" in question
+        or "total products sold" in question
+    ):
+        return """
+        SELECT SUM(quantity) AS total_quantity
+        FROM retail_sales
         LIMIT 1;
         """
 
