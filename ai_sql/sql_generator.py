@@ -1,3 +1,4 @@
+
 from ai_sql.sql_executor import execute_sql
 from ai_sql.llm_connector import generate_response
 from ai_sql.prompt_template import create_sql_prompt
@@ -72,8 +73,7 @@ def check_query_intent(question, sql_query):
             if parsed.args.get("group"):
                 return False, "Overall revenue should not use GROUP BY."
 
-        
-                        # Top products by total sales
+        # Top products by total sales
         elif (
             "product" in question
             and ("top" in question or "highest" in question)
@@ -91,10 +91,7 @@ def check_query_intent(question, sql_query):
 
             limit = parsed.args.get("limit")
 
-            if (
-                not limit
-                or str(limit.expression.this) != "5"
-            ):
+            if not limit or str(limit.expression.this) != "5":
                 return False, "Use LIMIT 5."
 
         # Highest individual order profit
@@ -171,6 +168,27 @@ def check_query_intent(question, sql_query):
 
             if not grouped_by(parsed, "product_name"):
                 return False, "Group by product_name."
+
+        # Highest total sales by region
+        elif (
+            "region" in question
+            and "highest" in question
+            and "sales" in question
+        ):
+
+            if not has_aggregate(parsed, "SUM", "total_sales"):
+                return False, "Use SUM(total_sales)."
+
+            if not grouped_by(parsed, "region"):
+                return False, "Group by region."
+
+            if not ordered_descending(parsed):
+                return False, "Use descending order."
+
+            limit = parsed.args.get("limit")
+
+            if not limit or str(limit.expression.this) != "1":
+                return False, "Use LIMIT 1."
 
         # Total sales by region
         elif (
@@ -287,6 +305,20 @@ def get_fallback_sql(question):
         LIMIT 1;
         """
 
+    # Highest total sales by region
+    if (
+        "region" in question
+        and "highest" in question
+        and "sales" in question
+    ):
+        return """
+        SELECT region, SUM(total_sales) AS total_sales
+        FROM retail_sales
+        GROUP BY region
+        ORDER BY total_sales DESC
+        LIMIT 1;
+        """
+
     # Highest total profit by region
     if "region" in question and (
         "highest profit" in question
@@ -379,7 +411,8 @@ def get_fallback_sql(question):
         FROM retail_sales
         LIMIT 1;
         """
-        # Top 5 products by total sales
+
+    # Top 5 products by total sales
     if (
         "top" in question
         and "product" in question
@@ -394,6 +427,7 @@ def get_fallback_sql(question):
         ORDER BY total_sales DESC
         LIMIT 5;
         """
+
     return None
 
 
