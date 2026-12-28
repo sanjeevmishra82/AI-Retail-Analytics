@@ -281,6 +281,8 @@ question intent
 5. SQL Execution       Read-only PostgreSQL    Returns errors without
 connection              modifying database
 records
+
+
 Examples of supported questions:
 - What is the total revenue?
 - What is the total profit?
@@ -304,6 +306,7 @@ analytics-ready sales     dashboard and AI query
 records                   module
 
 7.2 Verified Sample Dataset Metrics
+
 The sample dataset contains 10 records.
 
   Metric                Value Description
@@ -313,6 +316,7 @@ Total Cost        ₹1,80,400 Quantity multiplied by cost price
 Total Profit        ₹81,250 Revenue minus total cost
 
 8. Dashboard Capabilities
+   
 The Streamlit dashboard provides the following features:
 - Executive KPI cards displaying revenue, cost, profit, and profit
   margin.
@@ -327,6 +331,7 @@ The Streamlit dashboard provides the following features:
 9. Installation and Setup
 
 9.1 Prerequisites
+
 - Python 3.14.2 for the local development environment.
 - PostgreSQL database for local development or a Neon PostgreSQL
   project for cloud deployment.
@@ -335,14 +340,17 @@ The Streamlit dashboard provides the following features:
 - Required Python packages listed in requirements.txt.
 
 9.2 Create a Virtual Environment
+
 Run the following commands in PowerShell:
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 
 9.3 Install Dependencies
+
 python -m pip install -r requirements.txt
 
 9.4 Configure Environment and Database
+
 Local Development:
 1. Configure the PostgreSQL connection details in the .env file.
 2. Create the required database.
@@ -350,6 +358,7 @@ Local Development:
 4. Verify database connectivity and user permissions.
 
 Cloud Deployment:
+
 1. Create a Neon PostgreSQL project.
 2. Configure the required database schema.
 3. Add database credentials to Streamlit Community Cloud Secrets.
@@ -358,6 +367,7 @@ Never commit .env files, database passwords, or other credentials to
 GitHub.
 
 9.5 Install the Local AI Model
+
 For local AI-based SQL generation, install Ollama and pull the required
 model:
 ollama pull qwen2.5:3b
@@ -365,18 +375,24 @@ ollama pull qwen2.5:3b
 10. Running the Pipeline and Application
 
 10.1 Start the Prefect Server
+
 Open a PowerShell terminal:
 prefect server start
+
 10.2 Execute the ETL Pipeline
+
 Open another PowerShell terminal, activate the virtual environment, and
 run:
 python main.py
+
 10.3 Launch the Streamlit Dashboard Locally
+
 $env:PYTHONPATH = (Get-Location).Path
 streamlit run dashboard/app.py
 The application will open in the browser.
 
 10.4 Access the Cloud Deployment
+
 The deployed application is available at:
 
 https://ai-retail-analytics-baa4ujz5wawdikmgpfmvi6.streamlit.app
@@ -384,6 +400,7 @@ https://ai-retail-analytics-baa4ujz5wawdikmgpfmvi6.streamlit.app
 11. Testing and Verification
 
 11.1 Run Automated Tests
+
 Execute the following command:
 python -m pytest tests/ -v
 Automated Testing:
@@ -391,6 +408,7 @@ The project includes 8 passing automated tests in the tests/
 directory.
 
 11.2 End-to-End Verification
+
 The project has been tested across the following areas:
 - Data ingestion from supported file formats.
 - Data validation and transformation.
@@ -405,6 +423,7 @@ The project has been tested across the following areas:
 12. Security, Reliability and Limitations
 
 12.1 Security and Reliability
+
 The project uses the following controls:
 - A separate read-only database role for AI-generated analytical
   queries.
@@ -430,6 +449,7 @@ The project uses the following controls:
 13. Roadmap and Conclusion
 
 13.1 Future Enhancements
+
 Potential future improvements include:
 - Integration of larger and more diverse retail datasets.
 - Deployment of a cloud-accessible LLM service.
@@ -441,6 +461,7 @@ Potential future improvements include:
 - Additional business intelligence metrics and visualizations.
 
 13.2 Conclusion
+
 AI_Retail_Analytics combines data engineering, workflow orchestration,
 relational database management, AI-assisted SQL generation, and
 interactive visualization in a single retail analytics platform.
