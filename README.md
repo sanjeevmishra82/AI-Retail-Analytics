@@ -173,7 +173,6 @@ AI-assisted SQL analytics workflow.
      local LLM generation is unavailable
      or a supported query needs fallback.
 
-5. Project Directory Structure
 AI_Retail_Analytics/
 │
 ├── ai_sql/
