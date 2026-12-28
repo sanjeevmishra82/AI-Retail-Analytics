@@ -77,6 +77,29 @@ def check_query_intent(question, sql_query):
             if parsed.args.get("group"):
                 return False, "Overall quantity should not use GROUP BY."
 
+                    # Total number of unique orders
+        elif (
+            "how many orders" in question
+            or "number of orders" in question
+            or "count of orders" in question
+            or "total orders" in question
+        ):
+
+            if not any(
+                func.sql_name().upper() == "COUNT"
+                and isinstance(func.this, exp.Distinct)
+                and any(
+                    isinstance(col, exp.Column)
+                    and col.name.lower() == "order_id"
+                    for col in func.this.find_all(exp.Column)
+                )
+                for func in parsed.find_all(exp.AggFunc)
+            ):
+                return False, "Use COUNT(DISTINCT order_id)."
+
+            if parsed.args.get("group"):
+                return False, "Overall order count should not use GROUP BY."
+
         # Overall revenue
         elif "total revenue" in question:
 
@@ -297,6 +320,19 @@ def get_fallback_sql(question):
     ):
         return """
         SELECT SUM(quantity) AS total_quantity
+        FROM retail_sales
+        LIMIT 1;
+        """
+
+        # Total number of unique orders
+    if (
+        "how many orders" in question
+        or "number of orders" in question
+        or "count of orders" in question
+        or "total orders" in question
+    ):
+        return """
+        SELECT COUNT(DISTINCT order_id) AS total_orders
         FROM retail_sales
         LIMIT 1;
         """
